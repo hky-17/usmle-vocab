@@ -373,7 +373,9 @@ $('bookDel').onclick=()=>{try{localStorage.removeItem(BKEY)}catch(e){}BOOK=null;
 S=migrate(store.get());
 fetch('fa.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{FA=d;merge()})
  .catch(()=>{merge();$('stat').insertAdjacentHTML('beforeend','<p>First Aidの単語データを読み込めませんでした。一度ネットにつながった状態で開いてください。</p>')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&!sess){done=true;location.reload()}})}
 }
 </script>
 </body>
