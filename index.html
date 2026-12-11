@@ -274,7 +274,7 @@ function card(){const s=sess;if(s.view!=null)return peek();$('card').classList.r
   $('pg').style.width=s.i/s.q.length*100+'%';$('cnt').textContent=`${s.i+1} / ${s.q.length}`;
   const kind=!c||!c.s?'新しい単語':S.again.includes(w.id)?'前回 ×':`前回 ${MK[c.g]||''}${c.st>1?`（◎${c.st}連続）`:''}`;
   const open=mode==='quiz'?(s.quiz&&s.quiz.a!=null):s.shown;
-  const meta=`<div class="meta">${open?`<span class="tag">${esc(chName(w.c))}</span>`:''}<span>${esc(w.pos||'')}</span><span style="margin-left:auto">${kind}</span></div>`;
+  const meta=`<div class="meta">${open?`<span class="tag">${esc(chName(w.c))}</span>`:''}<span>${esc(w.pos||'')}</span>${open?`<span style="margin-left:auto">${kind}</span>`:''}</div>`;
   const front=rev?`<div class="front"><div class="word">${esc(w.ja)}</div></div>`:`<div class="front"><div class="word hw">${esc(w.w)}</div>${w.p?`<div class="ipa">/${esc(w.p)}/</div>`:''}<button class="say" id="say" aria-label="発音を聞く">${SPK}</button></div>`;
   if(mode==='quiz'){if(!s.quiz)s.quiz=makeQuiz(w);const qz=s.quiz,ok=qz.a!=null&&qz.o[qz.a].id===w.id;
     cd.innerHTML=meta+front+`<div class="opts">${qz.o.map((o,i)=>`<button class="opt ${qz.a!=null?(o.id===w.id?'ok':i===qz.a?'ng':''):''}" data-i="${i}">${esc(o.ja)}</button>`).join('')}</div>`+(qz.a!=null?backHTML(w):'');
